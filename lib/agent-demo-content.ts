@@ -7,6 +7,7 @@ export type AgentDemoDict = {
   badge: string;
   h1: string;
   intro: string;
+  extractSource: { model: string; rules: string; thinking: string; notice: string };
   chat: { title: string; placeholder: string; send: string; examples: string; resend: string; reset: string; empty: string; lead: string; agent: string; sys: string };
   examples: { label: string; text: string }[];
   trace: { title: string; empty: string; outcomes: Record<string, string> };
@@ -24,11 +25,12 @@ export const agentDemoDicts: Record<Lang, AgentDemoDict> = {
     lang: "en",
     metaTitle: "Live demo: a lead-qualifying agent you can try and inspect",
     metaDescription:
-      "Chat with a real-estate lead-qualifying agent and watch every step it takes: validation, dedupe, triage, extraction, reply checks, CRM write and human hand-off. Runs in your browser; nothing is sent.",
+      "Chat with a real-estate lead-qualifying agent and watch every step it takes: validation, dedupe, triage, extraction, reply checks, CRM write and human hand-off. The pipeline runs in your browser; only the text of a message may be sent to read its three fields.",
     badge: "Live demo",
     h1: "Try the agent. Then read its working.",
     intro:
-      "Send a message as a property lead. Next to the chat you see every step the agent takes and why it stopped, replied or handed over to a person. Nothing leaves your browser.",
+      "Send a message as a property lead. Next to the chat you see every step the agent takes and why it stopped, replied or handed over to a person. The pipeline runs in your browser. To read the three fields, the text of your message may be sent to our server and a language-model provider; nothing else leaves your browser.",
+    extractSource: { model: "read by a language model, quotes verified", rules: "read by simple rules", thinking: "Reading the message…", notice: "Only the message text you type is sent, to extract the three fields. Please do not type personal data." },
     chat: {
       title: "Chat as a lead",
       placeholder: "Write as a property lead…",
@@ -122,11 +124,12 @@ export const agentDemoDicts: Record<Lang, AgentDemoDict> = {
       simTitle: "A stand-in in this demo",
       real: [
         "The pipeline and its order of steps.",
+        "The checks on the model's output: a field is accepted only if its quote appears in the message and matches the value.",
         "The guardrails: validation, dedupe, triage, reply checks, human hand-off.",
         "The idempotency logic and the rule that a failed run is not marked as processed.",
       ],
       simulated: [
-        "The extraction step is a simple rule-based parser for three fields. In a production build this step is a language-model call whose output goes through the same checks.",
+        "The extraction step is a language-model call when the server has one configured, and a simple rule-based parser otherwise; each step line says which. The model must quote the words behind every field, and code drops any field whose quote does not check out. Everything after extraction is plain code.",
         "The CRM is a table in your browser, and the booking link points to a reserved example domain. No real calendar or system is connected.",
         "The areas and the budget criterion belong to an imaginary agency.",
       ],
@@ -149,11 +152,12 @@ export const agentDemoDicts: Record<Lang, AgentDemoDict> = {
     lang: "fa",
     metaTitle: "دموی زنده: ایجنت غربال سرنخ که می‌توانید امتحان و بازرسی کنید",
     metaDescription:
-      "با یک ایجنت غربال سرنخ املاک گفت‌وگو کنید و هر گامش را ببینید: اعتبارسنجی، تشخیص تکراری، غربال، استخراج، بررسی پاسخ، ثبت در CRM و تحویل به آدم. داخل مرورگر شما اجرا می‌شود و چیزی فرستاده نمی‌شود.",
+      "با یک ایجنت غربال سرنخ املاک گفت‌وگو کنید و هر گامش را ببینید: اعتبارسنجی، تشخیص تکراری، غربال، استخراج، بررسی پاسخ، ثبت در CRM و تحویل به آدم. خط لوله داخل مرورگر شما اجرا می‌شود و فقط متن پیام ممکن است برای خواندن سه فیلد فرستاده شود.",
     badge: "دموی زنده",
     h1: "ایجنت را امتحان کنید. بعد کارش را بخوانید.",
     intro:
-      "به‌عنوان یک سرنخ ملک پیام بفرستید. کنار گفت‌وگو هر گامی که ایجنت برمی‌دارد و دلیل اینکه پاسخ داد، متوقف شد یا کار را به آدم سپرد را می‌بینید. هیچ‌چیز از مرورگر شما بیرون نمی‌رود.",
+      "به‌عنوان یک سرنخ ملک پیام بفرستید. کنار گفت‌وگو هر گامی که ایجنت برمی‌دارد و دلیل اینکه پاسخ داد، متوقف شد یا کار را به آدم سپرد را می‌بینید. خط لوله داخل مرورگر شما اجرا می‌شود. برای خواندن سه فیلد، متن پیام شما ممکن است به سرور ما و یک ارائه‌دهنده‌ی مدل زبانی فرستاده شود؛ چیز دیگری از مرورگر بیرون نمی‌رود.",
+    extractSource: { model: "خوانده‌شده با مدل زبانی، نقل‌قول‌ها تأیید شد", rules: "خوانده‌شده با قاعده‌های ساده", thinking: "در حال خواندن پیام…", notice: "فقط متنی که تایپ می‌کنید برای استخراج سه فیلد فرستاده می‌شود. لطفاً اطلاعات شخصی وارد نکنید." },
     chat: {
       title: "به‌عنوان سرنخ گفت‌وگو کنید",
       placeholder: "مثل یک سرنخ ملک بنویسید…",
@@ -247,11 +251,12 @@ export const agentDemoDicts: Record<Lang, AgentDemoDict> = {
       simTitle: "جایگزین نمایشی در این دمو",
       real: [
         "خود خط لوله و ترتیب گام‌ها.",
+        "بررسی خروجی مدل: یک فیلد فقط وقتی پذیرفته می‌شود که نقل‌قولش در پیام باشد و با مقدار بخواند.",
         "محافظ‌ها: اعتبارسنجی، تشخیص تکراری، غربال، بررسی پاسخ و تحویل به آدم.",
         "منطق جلوگیری از ثبت تکراری و اینکه اجرای ناموفق «پردازش‌شده» علامت نمی‌خورد.",
       ],
       simulated: [
-        "گام استخراج یک تجزیه‌گر ساده‌ی قاعده‌محور برای سه فیلد است. در نسخه‌ی واقعی این گام یک فراخوانی مدل زبانی است که خروجی‌اش از همین بررسی‌ها می‌گذرد.",
+        "گام استخراج وقتی سرور مدل زبانی داشته باشد یک فراخوانی مدل است و در غیر این صورت یک تجزیه‌گر ساده‌ی قاعده‌محور؛ هر خط گام می‌گوید کدام. مدل باید عبارت پشت هر فیلد را نقل کند و کد هر فیلدی را که نقل‌قولش تأیید نشود حذف می‌کند. هر چه بعد از استخراج می‌آید کد ساده است.",
         "CRM یک جدول داخل مرورگر شماست و لینک رزرو به یک دامنه‌ی نمونه‌ی رزروشده می‌رود. هیچ تقویم یا سیستم واقعی وصل نیست.",
         "منطقه‌ها و معیار بودجه متعلق به یک آژانس فرضی‌اند.",
       ],

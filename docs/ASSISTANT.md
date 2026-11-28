@@ -43,3 +43,11 @@ Same-origin check; body, history (last 6 turns) and per-message (600 chars) caps
 ## What has not been verified
 
 No real model has been called from this code yet. Quality in Persian and the rate of rejected replies must be measured on real questions once a provider is configured. Check the provider's terms, data-processing and regional availability before enabling it; visitor messages are sent to that provider in llm mode, and `/privacy` should say so.
+
+## Language model in the real-estate agent demo (`/agent-demo`)
+
+`functions/api/extract.ts` (`POST /api/extract`) uses the same `LLM_*` variables. The model only replaces the "extract" step: it proposes budget, buy/rent and area, each with the exact quote from the lead's message. `parseModelSlots` (`lib/agent-demo.ts`) accepts a field only if the quote appears in the message, the value agrees with the quote (budget), the value is in the allowed list (area, intent), and it does not contradict an explicit keyword. Everything after extraction (decision, reply templates, booking link, CRM write) is deterministic code, as before.
+
+The browser skips the model for messages the pipeline would not process anyway (empty, too long, duplicate, spam, sensitive, injection attempt). With no model configured, or on any provider error or unusable output, the endpoint answers `{ "mode": "rules" }` and the rule-based parser is used. Each extraction step in the trace says which one ran. Tests: `npm run test:extract`.
+
+Diagnostics: both endpoints return an `x-assistant-llm` header with a category only (`ok`, `not_configured`, `provider_<status>`, `provider_timeout`, `rejected:<reason>`), never message content or secrets.
