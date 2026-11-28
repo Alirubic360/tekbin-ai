@@ -181,6 +181,15 @@ export const privacyEn: { intro: string; clauses: Clause[] } = {
         "Technical data: IP address, browser, device, pages requested and timestamps, processed by our hosting and security providers to deliver and protect the website.",
         "Payment data: if you pay in USDT, transaction details such as wallet addresses and amounts are recorded on a public blockchain, which we cannot alter or delete.",
         "Project data: data you give us access to so we can build or operate your automation, as described in the project agreement.",
+        "Assistant and demo messages: the text you type into the Tekbin assistant or the live agent demo (for the assistant, also a short recent part of that conversation), and technical data such as your IP address, used briefly to limit abuse.",
+      ],
+    },
+    {
+      title: "AI assistant and live demo",
+      body: [
+        "The assistant (/assistant) and the live agent demo (/agent-demo) send the text you type to our server, which forwards it to a third-party language-model provider ([Google, Gemini API: confirm]) to write an answer or to read fields such as budget and area from your message. Up to the last six messages of an assistant conversation are sent, each limited in length. The provider processes this text under its own terms [confirm: account tier, and whether it retains prompts or uses them to improve its products].",
+        "We do not store these messages ourselves and do not write their content to our logs; our hosting provider may keep standard technical request logs [confirm against the Cloudflare account settings]. Please do not enter passwords, keys, payment details or personal data about other people. The assistant gives general information, not legal, tax or financial advice, and its answers do not make decisions about you. The lead-qualification demo's table and the checkup calculator run in your browser and are not stored by us.",
+        "If the language-model service is unavailable, the assistant answers from our documentation without sending your text to the provider.",
       ],
     },
     {
@@ -189,6 +198,7 @@ export const privacyEn: { intro: string; clauses: Clause[] } = {
         "To answer enquiries, prepare proposals and take steps before and under a contract (contract or pre-contract steps).",
         "To deliver, secure, support and improve the website and services, and to keep business, accounting and tax records (legitimate interests and legal obligations).",
         "To establish, exercise or defend legal claims (legitimate interests).",
+        "To operate the assistant and the demo and to protect them from abuse (legitimate interests).",
         "Where the law requires it, on your consent, which you can withdraw at any time without affecting earlier processing.",
       ],
       body: ["We do not sell personal data, and we do not use it for advertising profiling. This website sets no cookies of its own and uses no advertising or cross-site tracking tools. It does use Cloudflare Web Analytics, a measurement service designed to work without cookies, to see aggregate page views and performance; Cloudflare also processes request data to deliver and protect the site."],
@@ -196,7 +206,7 @@ export const privacyEn: { intro: string; clauses: Clause[] } = {
     {
       title: "Who we share it with",
       body: [
-        "We share personal data only with service providers that help us operate, under their own terms and appropriate safeguards, and only as needed: hosting, DNS, email routing, security and web analytics (Cloudflare), email (Google Gmail), form delivery (Web3Forms), scheduling tools if we enable them, and the automation, AI-model and API providers a client’s project uses, as listed in the project agreement.",
+        "We share personal data only with service providers that help us operate, under their own terms and appropriate safeguards, and only as needed: hosting, DNS, email routing, security and web analytics (Cloudflare), email (Google Gmail), form delivery (Web3Forms), the language-model API used by the assistant and the demo ([Google: confirm]), scheduling tools if we enable them, and the automation, AI-model and API providers a client’s project uses, as listed in the project agreement.",
         "We may also disclose data to professional advisers, to comply with law or a valid legal request, to protect rights and safety, or in a business transfer, where the recipient is bound to protect it.",
       ],
     },
@@ -421,6 +431,15 @@ export const privacyFa: { intro: string; clauses: Clause[] } = {
         "داده‌های فنی: آدرس IP، مرورگر، دستگاه، صفحه‌های درخواست‌شده و زمان‌ها، که ارائه‌دهندگان هاستینگ و امنیت ما برای ارائه و محافظت از وب‌سایت پردازش می‌کنند.",
         "داده‌های پرداخت: اگر با USDT پرداخت کنید، جزئیات تراکنش مانند آدرس کیف پول و مبلغ روی یک بلاک‌چین عمومی ثبت می‌شود که ما نمی‌توانیم تغییر یا حذفش کنیم.",
         "داده‌های پروژه: داده‌هایی که برای ساخت یا اجرای اتوماسیون شما به آن‌ها دسترسی می‌دهید، آن‌گونه که در توافق پروژه آمده.",
+        "پیام‌های دستیار و دمو: متنی که در دستیار Tekbin یا دموی زنده‌ی ایجنت تایپ می‌کنید (برای دستیار، بخش کوتاه اخیر همان گفت‌وگو هم) و داده‌ی فنی مثل نشانی IP که برای جلوگیری از سوءاستفاده کوتاه‌مدت استفاده می‌شود.",
+      ],
+    },
+    {
+      title: "دستیار هوش مصنوعی و دموی زنده",
+      body: [
+        "دستیار (/assistant) و دموی زنده‌ی ایجنت (/agent-demo) متنی را که تایپ می‌کنید به سرور ما می‌فرستند و سرور آن را برای نوشتن پاسخ یا خواندن فیلدهایی مثل بودجه و منطقه از پیام شما، به یک ارائه‌دهنده‌ی مدل زبانی شخص ثالث ([Google، رابط Gemini: تأیید شود]) می‌دهد. از گفت‌وگوی دستیار حداکثر شش پیام آخر، با محدودیت طول، فرستاده می‌شود. ارائه‌دهنده این متن را طبق شرایط خودش پردازش می‌کند [تأیید شود: نوع حساب، و اینکه ورودی‌ها را نگه می‌دارد یا برای بهبود محصولاتش استفاده می‌کند].",
+        "ما این پیام‌ها را خودمان ذخیره نمی‌کنیم و محتوایشان را در لاگ‌های خودمان نمی‌نویسیم؛ ارائه‌دهنده‌ی میزبانی ممکن است لاگ‌های فنی استاندارد درخواست‌ها را نگه دارد [با تنظیمات حساب Cloudflare تطبیق داده شود]. لطفاً رمز، کلید، اطلاعات پرداخت یا داده‌ی شخصی دیگران وارد نکنید. دستیار اطلاعات عمومی می‌دهد، نه مشاوره‌ی حقوقی، مالیاتی یا مالی، و پاسخ‌هایش درباره‌ی شما تصمیم‌گیری نمی‌کند. جدول دموی غربال سرنخ و ماشین‌حساب چکاپ داخل مرورگر شما اجرا می‌شوند و ما ذخیره‌شان نمی‌کنیم.",
+        "اگر سرویس مدل زبانی در دسترس نباشد، دستیار از مستندات ما جواب می‌دهد و متن شما به ارائه‌دهنده فرستاده نمی‌شود.",
       ],
     },
     {
@@ -429,6 +448,7 @@ export const privacyFa: { intro: string; clauses: Clause[] } = {
         "برای پاسخ به درخواست‌ها، تهیه‌ی پیشنهاد و اقدام‌های پیش از قرارداد و در چارچوب قرارداد (مبنای قرارداد یا مقدمات قرارداد).",
         "برای ارائه، حفظ امنیت، پشتیبانی و بهبود وب‌سایت و خدمات، و نگهداری سوابق کسب‌وکار، حسابداری و مالیات (منافع مشروع و تعهدات قانونی).",
         "برای اثبات، اعمال یا دفاع از ادعاهای حقوقی (منافع مشروع).",
+        "برای راه‌اندازی دستیار و دمو و محافظت از آن‌ها در برابر سوءاستفاده (منافع مشروع).",
         "در جایی که قانون الزام کند، بر مبنای رضایت شما، که هر زمان می‌توانید آن را پس بگیرید بدون اینکه بر پردازش‌های پیشین اثر بگذارد.",
       ],
       body: ["ما داده‌ی شخصی را نمی‌فروشیم و برای پروفایل‌سازی تبلیغاتی به کار نمی‌بریم. این وب‌سایت کوکی اختصاصی نمی‌گذارد و از ابزار تبلیغاتی یا ردیابی بین‌سایتی استفاده نمی‌کند. از Cloudflare Web Analytics، سرویس اندازه‌گیری‌ای که برای کار بدون کوکی طراحی شده، برای دیدن آمار کلی بازدید و عملکرد استفاده می‌کند؛ Cloudflare همچنین داده‌ی درخواست را برای ارائه و محافظت از سایت پردازش می‌کند."],
@@ -436,7 +456,7 @@ export const privacyFa: { intro: string; clauses: Clause[] } = {
     {
       title: "با چه کسانی به اشتراک می‌گذاریم",
       body: [
-        "داده‌ی شخصی را فقط با ارائه‌دهندگانی که در اجرای کار به ما کمک می‌کنند، تحت شرایط خودشان و با تضمین‌های مناسب و فقط در حد نیاز به اشتراک می‌گذاریم: هاستینگ، DNS، مسیریابی ایمیل، امنیت و آمار وب (Cloudflare)، ایمیل (Google Gmail)، تحویل فرم (Web3Forms)، ابزار زمان‌بندی در صورت فعال‌سازی، و ارائه‌دهندگان اتوماسیون، مدل هوش مصنوعی و API که پروژه‌ی یک مشتری استفاده می‌کند، آن‌گونه که در توافق پروژه آمده.",
+        "داده‌ی شخصی را فقط با ارائه‌دهندگانی که در اجرای کار به ما کمک می‌کنند، تحت شرایط خودشان و با تضمین‌های مناسب و فقط در حد نیاز به اشتراک می‌گذاریم: هاستینگ، DNS، مسیریابی ایمیل، امنیت و آمار وب (Cloudflare)، ایمیل (Google Gmail)، تحویل فرم (Web3Forms)، API مدل زبانی که دستیار و دمو استفاده می‌کنند ([Google: تأیید شود])، ابزار زمان‌بندی در صورت فعال‌سازی، و ارائه‌دهندگان اتوماسیون، مدل هوش مصنوعی و API که پروژه‌ی یک مشتری استفاده می‌کند، آن‌گونه که در توافق پروژه آمده.",
         "همچنین ممکن است داده را با مشاوران حرفه‌ای، برای رعایت قانون یا درخواست قانونی معتبر، برای حفاظت از حقوق و ایمنی، یا در انتقال کسب‌وکار، به گیرنده‌ای که ملزم به حفاظت از آن است، افشا کنیم.",
       ],
     },
