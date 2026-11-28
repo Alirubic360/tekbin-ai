@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { AlertTriangle, Check, Minus, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { AREA_FA, MAX_MESSAGE, emptyMemory, runAgent, type CrmRow, type Memory, type RunResult, type Step } from "@/lib/agent-demo";
+import { AREA_FA, MAX_MESSAGE, emptyMemory, normalize, runAgent, triage, type CrmRow, type Memory, type RunResult, type Slots, type Step } from "@/lib/agent-demo";
 import type { AgentDemoDict } from "@/lib/agent-demo-content";
 
 type Msg = { id: number; who: "lead" | "agent" | "sys"; text: string };
@@ -23,13 +23,36 @@ export default function AgentDemo({ t }: { t: AgentDemoDict }) {
   const [run, setRun] = useState<RunResult | null>(null);
   const [crm, setCrm] = useState<CrmRow[]>([]);
   const [draft, setDraft] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  function send(text: string, eventId?: string) {
+  // Ask the server's language model to read the three fields, but only for messages the pipeline would
+  // actually process (not empty/too long, not duplicate, not spam, not sensitive, not an injection attempt).
+  async function readWithModel(message: string, id: string): Promise<Slots | null> {
+    const tri = triage(normalize(message));
+    if (message.length > MAX_MESSAGE || seen.current.has(`demo:${id}`) || tri.spam || tri.sensitive || tri.injection) return null;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15_000);
+    try {
+      const res = await fetch("/api/extract", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message }), signal: ctl.signal });
+      if (!res.ok) return null;
+      const data = (await res.json()) as { mode?: string; slots?: Slots };
+      return data.mode === "model" && data.slots ? data.slots : null;
+    } catch {
+      return null; // offline, timeout or no server: the rule-based parser is used
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function send(text: string, eventId?: string) {
     const message = text.trim();
-    if (!message) return;
+    if (!message || busy) return;
     const id = eventId ?? `evt-${String(++counter.current).padStart(3, "0")}`;
     setLast({ id, text: message });
-    const { result, memory: next } = runAgent({ eventId: id, message }, memory, seen.current, t.lang);
+    setBusy(true);
+    const model = await readWithModel(message, id);
+    setBusy(false);
+    const { result, memory: next } = runAgent({ eventId: id, message }, memory, seen.current, t.lang, model);
     setMemory(next);
     setRun(result);
     const add: Msg[] = [{ id: Date.now() + Math.random(), who: "lead", text: message }];
@@ -66,9 +89,10 @@ export default function AgentDemo({ t }: { t: AgentDemoDict }) {
     const budget = p.budget === "?" ? "?" : nf.format(Number(p.budget));
     const intentFa = p.intent === "buy" ? t.crm.buy : p.intent === "rent" ? t.crm.rent : "?";
     const areaFa = p.area === "?" ? "?" : AREA_FA[String(p.area)] ?? String(p.area);
+    const src = s.note === "model" ? t.extractSource.model : t.extractSource.rules;
     return fa
-      ? `بودجه: ${budget} · قصد: ${intentFa} · منطقه: ${areaFa} · اطمینان: ${nf.format(Number(p.confidence))}٪`
-      : `budget: ${budget} · intent: ${v(p.intent)} · area: ${v(p.area)} · confidence: ${p.confidence}%`;
+      ? `بودجه: ${budget} · قصد: ${intentFa} · منطقه: ${areaFa} · اطمینان: ${nf.format(Number(p.confidence))}٪ (${src})`
+      : `budget: ${budget} · intent: ${v(p.intent)} · area: ${v(p.area)} · confidence: ${p.confidence}% (${src})`;
   }
 
   return (
@@ -85,30 +109,32 @@ export default function AgentDemo({ t }: { t: AgentDemoDict }) {
           ))}
         </div>
 
-        <form onSubmit={(e) => { e.preventDefault(); send(draft); }} className="mt-4 flex gap-2">
+        <form onSubmit={(e) => { e.preventDefault(); void send(draft); }} className="mt-4 flex gap-2">
           <label htmlFor="ad-input" className="sr-only">{t.chat.placeholder}</label>
           <input id="ad-input" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={MAX_MESSAGE + 50}
             placeholder={t.chat.placeholder} autoComplete="off"
             className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder:text-white/55 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30" />
-          <Button type="submit" disabled={!draft.trim()}>{t.chat.send}</Button>
+          <Button type="submit" disabled={!draft.trim() || busy}>{t.chat.send}</Button>
         </form>
 
         <div className="mt-5">
+          {busy && <p className="mb-2 text-xs text-white/70" role="status">{t.extractSource.thinking}</p>}
           <p className="mb-2 text-xs text-white/55">{t.chat.examples}</p>
           <div className="flex flex-wrap gap-2">
             {t.examples.map((e) => (
-              <button key={e.label} type="button" onClick={() => send(e.text)}
+              <button key={e.label} type="button" disabled={busy} onClick={() => void send(e.text)}
                 className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/80 transition-colors hover:border-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 {e.label}
               </button>
             ))}
           </div>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs">
-            <button type="button" disabled={!last} onClick={() => last && send(last.text, last.id)}
+            <button type="button" disabled={!last || busy} onClick={() => last && void send(last.text, last.id)}
               className="text-[#4da3ff] underline underline-offset-2 disabled:text-white/35 disabled:no-underline">{t.chat.resend}</button>
             <button type="button" onClick={reset} className="text-white/60 underline underline-offset-2">{t.chat.reset}</button>
           </div>
         </div>
+        <p className="mt-3 text-xs leading-relaxed text-white/55">{t.extractSource.notice}</p>
       </section>
 
       <div className="space-y-6">
