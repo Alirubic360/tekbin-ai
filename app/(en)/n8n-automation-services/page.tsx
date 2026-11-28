@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { serviceSchema } from "@/lib/schema";
 import LegalPage from "@/components/LegalPage";
 import LegalClauses, { LegalIntro } from "@/components/LegalClauses";
 import { n8nEn } from "@/lib/service-content2";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <LegalPage switchHref="/fa/n8n-automation-services" crumb={{ name: n8nEn.h1, path: "/n8n-automation-services" }} related={[{label: "AI agent development services", href: "/ai-agent-development"}, {label: "Case study: real estate lead agent", href: "/cases/real-estate-lead-agent"}]} title={n8nEn.h1} updated={SERVICE_UPDATED_EN}>
+    <LegalPage switchHref="/fa/n8n-automation-services" crumb={{ name: n8nEn.h1, path: "/n8n-automation-services" }} related={[{label: "AI agent development services", href: "/ai-agent-development"}, {label: "Case study: real estate lead agent", href: "/cases/real-estate-lead-agent"}]} title={n8nEn.h1} schema={serviceSchema({ name: n8nEn.h1, description: n8nEn.meta.description, path: "/n8n-automation-services", lang: "en" })} updated={SERVICE_UPDATED_EN}>
       <LegalIntro text={n8nEn.intro} />
       <LegalClauses clauses={n8nEn.clauses} numbered={false} />
     </LegalPage>

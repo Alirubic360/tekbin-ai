@@ -11,6 +11,7 @@ export default function LegalPage({
   switchHref,
   crumb,
   related,
+  schema,
   children,
 }: {
   title: string;
@@ -19,10 +20,12 @@ export default function LegalPage({
   switchHref?: string;
   crumb?: { name: string; path: string };
   related?: { label: string; href: string }[];
+  schema?: Record<string, unknown>;
   children: React.ReactNode;
 }) {
   return (
     <>
+      {schema && <JsonLd data={schema} />}
       {crumb && (
         <JsonLd
           data={{

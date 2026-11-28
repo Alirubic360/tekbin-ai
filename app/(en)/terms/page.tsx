@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: `Terms of Service for the ${site.name} website and its AI agent and automation services: scope, payment, intellectual property and liability.`,
-  alternates: { canonical: "/terms", languages: { en: "/terms", fa: "/fa/terms" } },
+  alternates: { canonical: "/terms", languages: { en: "/terms", fa: "/fa/terms", "x-default": "/terms" } },
 };
 
 export default function TermsPage() {

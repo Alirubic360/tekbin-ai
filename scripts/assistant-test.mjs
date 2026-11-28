@@ -31,6 +31,9 @@ for (const e of KB) {
 }
 t("no invented client names", !KB.some((e) => /\b(Inc|LLC|Ltd)\b/.test(e.a.en)));
 
+import { assistantDicts } from "../lib/assistant-content.ts";
+for (const l of ["en", "fa"]) for (const c of assistantDicts[l].suggested) t(`suggested chip ${l} ${c.id} matches KB`, byId(c.id)?.q[l] === c.q, c.q);
+
 // ---------- 2. language + retrieval ----------
 t("lang en", detectLang("How much does it cost?") === "en");
 t("lang fa", detectLang("هزینه چقدر است؟") === "fa");

@@ -23,9 +23,9 @@ export type AgentDemoDict = {
 export const agentDemoDicts: Record<Lang, AgentDemoDict> = {
   en: {
     lang: "en",
-    metaTitle: "Live demo: a lead-qualifying agent you can try and inspect",
+    metaTitle: "Live demo: lead-qualifying AI agent",
     metaDescription:
-      "Chat with a real-estate lead-qualifying agent and watch every step it takes: validation, dedupe, triage, extraction, reply checks, CRM write and human hand-off. The pipeline runs in your browser; only the text of a message may be sent to read its three fields.",
+      "Chat with a real-estate lead-qualifying AI agent and watch every step: validation, dedupe, triage, extraction, reply checks, CRM write, human hand-off.",
     badge: "Live demo",
     h1: "Try the agent. Then read its working.",
     intro:
@@ -152,7 +152,7 @@ export const agentDemoDicts: Record<Lang, AgentDemoDict> = {
     lang: "fa",
     metaTitle: "دموی زنده: ایجنت غربال سرنخ که می‌توانید امتحان و بازرسی کنید",
     metaDescription:
-      "با یک ایجنت غربال سرنخ املاک گفت‌وگو کنید و هر گامش را ببینید: اعتبارسنجی، تشخیص تکراری، غربال، استخراج، بررسی پاسخ، ثبت در CRM و تحویل به آدم. خط لوله داخل مرورگر شما اجرا می‌شود و فقط متن پیام ممکن است برای خواندن سه فیلد فرستاده شود.",
+      "با یک ایجنت غربال سرنخ املاک گفت‌وگو کنید و هر گامش را ببینید: اعتبارسنجی، غربال، استخراج، بررسی پاسخ، ثبت در CRM و تحویل به آدم.",
     badge: "دموی زنده",
     h1: "ایجنت را امتحان کنید. بعد کارش را بخوانید.",
     intro:

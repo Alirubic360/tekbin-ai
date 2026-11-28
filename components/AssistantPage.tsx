@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import { webAppSchema } from "@/lib/schema";
 import AssistantChat from "@/components/AssistantChat";
 import { assistantDicts } from "@/lib/assistant-content";
 import { en, fa, type Dict } from "@/lib/content";
@@ -24,6 +25,7 @@ export default function AssistantPage({ lang }: { lang: Lang }) {
           ],
         }}
       />
+      <JsonLd data={webAppSchema({ name: t.h1, description: t.metaDescription, path, lang })} />
       <Navbar t={d} switchHref={other} />
       <main className="mx-auto max-w-4xl px-6 py-20">
         <span className="text-sm text-[#4da3ff]">{t.badge}</span>

@@ -3,9 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { MAX_INPUT, detectLang, kbReply, type Msg, type Reply } from "@/lib/assistant";
-import { byId } from "@/lib/assistant-kb";
+import type { Msg, Reply } from "@/lib/assistant";
 import type { AssistantDict } from "@/lib/assistant-content";
+
+// The knowledge base (about 60 KB of text) is only downloaded when the browser has to answer on its own.
+const MAX_INPUT = 600;
+const isFa = (text: string) => /[\u0600-\u06FF]/.test(text);
 
 type Item = { id: number; role: "user" | "assistant"; text: string; reply?: Reply; limited?: boolean };
 
@@ -67,7 +70,10 @@ export default function AssistantChat({ t }: { t: AssistantDict }) {
       clearTimeout(timer);
     }
     if (ctl.signal.aborted && abortRef.current !== ctl) return; // cleared meanwhile
-    if (!reply && !limited) reply = kbReply(history, detectLang(message));
+    if (!reply && !limited) {
+      const { kbReply } = await import("@/lib/assistant");
+      reply = kbReply(history, isFa(message) ? "fa" : "en");
+    }
     setItems((s) => [...s, limited ? { id: ++idRef.current, role: "assistant", text: t.chat.limited, limited: true } : { id: ++idRef.current, role: "assistant", text: reply!.text, reply: reply! }]);
     setBusy(false);
   }
@@ -81,7 +87,7 @@ export default function AssistantChat({ t }: { t: AssistantDict }) {
   }
 
   const last = items[items.length - 1];
-  const chips = last?.reply?.followUps ?? t.suggestedIds.map((id) => ({ id, q: byId(id)!.q[t.lang] }));
+  const chips = last?.reply?.followUps ?? t.suggested;
   const chipsTitle = last?.reply ? t.chat.related : t.chat.suggested;
 
   return (
