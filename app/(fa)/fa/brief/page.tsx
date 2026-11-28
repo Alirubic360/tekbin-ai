@@ -5,7 +5,7 @@ import { briefFa } from "@/lib/brief-content";
 export const metadata: Metadata = {
   title: briefFa.metaTitle,
   description: briefFa.metaDescription,
-  alternates: { canonical: "/fa/brief", languages: { en: "/brief", fa: "/fa/brief" } },
+  alternates: { canonical: "/fa/brief", languages: { en: "/brief", fa: "/fa/brief", "x-default": "/brief" } },
 };
 
 export default function Page() {

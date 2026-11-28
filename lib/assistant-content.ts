@@ -11,7 +11,7 @@ export type AssistantDict = {
     title: string; placeholder: string; send: string; empty: string; you: string; bot: string; thinking: string; reset: string;
     suggested: string; related: string; sources: string; modeLlm: string; modeKb: string; limited: string; notice: string;
   };
-  suggestedIds: string[];
+  suggested: { id: string; q: string }[]; // same wording as the KB questions (checked by test:assistant)
   how: { title: string; items: string[] };
   limits: { title: string; items: string[] };
   links: { agent: string; case: string; brief: string };
@@ -20,9 +20,9 @@ export type AssistantDict = {
 export const assistantDicts: Record<Lang, AssistantDict> = {
   en: {
     lang: "en",
-    metaTitle: "Ask the Tekbin AI assistant: pricing, process, reliability, security",
+    metaTitle: "Ask the Tekbin AI assistant: pricing and process",
     metaDescription:
-      "Ask detailed questions about AI agents, n8n automation, pricing, testing, reliability and security. Answers are grounded in Tekbin's own documentation and checked before they are shown.",
+      "Ask about AI agents, n8n automation, pricing, testing, reliability and security. Answers come from Tekbin's own documentation and are checked first.",
     badge: "Assistant",
     h1: "Ask anything about how Tekbin builds agents",
     intro:
@@ -44,7 +44,7 @@ export const assistantDicts: Record<Lang, AssistantDict> = {
       limited: "Too many questions for now. Please try again in a few minutes.",
       notice: "Messages are sent to this site's server to produce an answer, and may be passed to a language-model provider. Please do not enter passwords, keys or personal data.",
     },
-    suggestedIds: ["services", "pricing", "hallucination", "reliability", "case-study", "payment"],
+    suggested: [{ id: "services", q: "What do you build?" }, { id: "pricing", q: "How much does it cost?" }, { id: "hallucination", q: "How do you stop the AI from giving wrong answers or making things up?" }, { id: "reliability", q: "What happens when an automation fails? How do you make it reliable?" }, { id: "case-study", q: "Do you have a real project I can look at?" }, { id: "payment", q: "How does payment work?" }],
     how: {
       title: "How it works",
       items: [
@@ -90,7 +90,7 @@ export const assistantDicts: Record<Lang, AssistantDict> = {
       limited: "فعلاً تعداد سؤال‌ها زیاد شده. چند دقیقه‌ی دیگر دوباره امتحان کنید.",
       notice: "پیام‌ها برای تولید پاسخ به سرور این سایت فرستاده می‌شود و ممکن است به ارائه‌دهنده‌ی مدل زبانی هم برسد. لطفاً رمز، کلید یا اطلاعات شخصی وارد نکنید.",
     },
-    suggestedIds: ["services", "pricing", "hallucination", "reliability", "case-study", "payment"],
+    suggested: [{ id: "services", q: "چه چیزی می‌سازید؟" }, { id: "pricing", q: "هزینه چقدر است؟" }, { id: "hallucination", q: "چطور جلوی جواب اشتباه یا ساختگی هوش مصنوعی را می‌گیرید؟" }, { id: "reliability", q: "اگر اتوماسیون خراب شود چه می‌شود؟ چطور قابل اتکایش می‌کنید؟" }, { id: "case-study", q: "پروژه‌ی واقعی دارید که ببینم؟" }, { id: "payment", q: "پرداخت چطور انجام می‌شود؟" }],
     how: {
       title: "چطور کار می‌کند",
       items: [
