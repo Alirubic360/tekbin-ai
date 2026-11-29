@@ -31,6 +31,7 @@ export type CheckupDict = {
   };
   cards: Record<CardId, Card>;
   limitations: string[];
+  explain: { title: string; scoreTitle: string; score: string[]; bandsTitle: string; bands: string[]; whyTitle: string; why: string; limitsTitle: string; limits: string[]; faqTitle: string; faq: { q: string; a: string }[] };
   gate: {
     title: string;
     intro: string;
@@ -171,6 +172,33 @@ export const checkupDicts: Record<Lang, CheckupDict> = {
       "این نمره فقط بر پایه‌ی پاسخ‌های خود شماست و تأیید نشده است.",
       "این چکاپ تخمینی از فروش ازدست‌رفته نمی‌دهد.",
     ],
+    explain: {
+      title: "این چکاپ چطور کار می‌کند",
+      scoreTitle: "نمره چطور حساب می‌شود",
+      score: [
+        "پنج سؤال هر کدام وزن مشخصی دارند، مجموعاً ۴۵ امتیاز: سرعت اولین پاسخ ۱۵، پیگیری درخواست‌های بی‌جواب ۱۰، محل ثبت درخواست‌ها ۸، اتفاقی که هنگام رسیدن درخواست می‌افتد ۷ و ثبت نیاز مشتری در اولین تماس ۵.",
+        "هر گزینه امتیاز مشخصی دارد؛ مثلاً پاسخ در کمتر از ۵ دقیقه امتیاز کامل سؤال اول را می‌گیرد و پاسخ بعد از ۲۴ ساعت صفر.",
+        "نمره، درصد امتیازی است که گرفته‌اید از امتیازی که ممکن بود بگیرید.",
+        "«نمی‌دانم» صفر حساب نمی‌شود؛ آن سؤال از محاسبه کنار می‌رود. اگر سؤال‌های باقی‌مانده کمتر از ۶۰٪ وزن کل باشند، نمره نشان داده نمی‌شود و اگر کمتر از ۸۰٪ باشند، نمره «مقدماتی» اعلام می‌شود.",
+      ],
+      bandsTitle: "سه سطح",
+      bands: ["کمتر از ۴۰٪: نیازمند اصلاح جدی", "از ۴۰٪ تا کمتر از ۷۰٪: پایه‌ی قابل بهبود", "۷۰٪ و بالاتر: پایه‌ی مناسب"],
+      whyTitle: "چرا همین پنج سؤال",
+      why: "این پنج مرحله جاهایی هستند که یک درخواست بین رسیدن و تبدیل شدن به جلسه‌ی بازدید می‌تواند گم شود: دیر جواب دادن، جواب بدون پرسیدن نیاز، ثبت نشدن، پیگیری نشدن و ثبت نشدن بودجه و منطقه. اقدام‌های پیشنهادی هم فقط از همین پنج پاسخ انتخاب می‌شوند.",
+      limitsTitle: "چه چیزی را نشان نمی‌دهد",
+      limits: [
+        "نمره بر پایه‌ی پاسخ‌های خود شماست، نه اندازه‌گیری از CRM یا پیام‌های واقعی شما.",
+        "تخمینی از فروش ازدست‌رفته یا درآمد نمی‌دهد و نتیجه‌ای را تضمین نمی‌کند.",
+        "نقطه‌ی شروع ساده‌ای برای دیدن ضعف مسیر پاسخ‌گویی است، نه ممیزی کامل.",
+      ],
+      faqTitle: "پرسش‌های رایج",
+      faq: [
+        { q: "رایگان است؟", a: "بله. چکاپ و نتیجه‌ی همان لحظه رایگان است و ثبت‌نام نمی‌خواهد." },
+        { q: "پاسخ‌های من جایی ذخیره می‌شود؟", a: "نه. محاسبه داخل مرورگر شما انجام می‌شود. فقط اگر خودتان فرم گزارش را ارسال کنید، نام، ایمیل و پاسخ‌های شما برای ما فرستاده می‌شود." },
+        { q: "چقدر طول می‌کشد؟", a: "پنج سؤال با گزینه‌ی آماده است و معمولاً چند دقیقه بیشتر نمی‌شود." },
+        { q: "اگر جواب یکی از سؤال‌ها را نمی‌دانم؟", a: "«نمی‌دانم» را انتخاب کنید. آن سؤال از نمره کنار می‌رود و نمره فقط بر پایه‌ی بقیه‌ی پاسخ‌ها محاسبه می‌شود." },
+      ],
+    },
     gate: {
       title: "گزارش کامل را ایمیل کنید",
       intro:
@@ -308,6 +336,33 @@ export const checkupDicts: Record<Lang, CheckupDict> = {
       "This score is based only on your own answers and is unverified.",
       "This checkup does not estimate lost sales.",
     ],
+    explain: {
+      title: "How this checkup works",
+      scoreTitle: "How the score is calculated",
+      score: [
+        "Five questions carry fixed weights, 45 points in total: speed of the first reply 15, follow-up of unanswered enquiries 10, where enquiries are recorded 8, what happens when an enquiry arrives 7, and capturing the client's need on first contact 5.",
+        "Each answer earns set points; for example, replying within 5 minutes earns the full points of the first question and replying after 24 hours earns none.",
+        "The score is the share of the possible points you earned.",
+        "\"I don't know\" is not counted as zero: that question is left out. If the remaining questions are under 60% of the total weight, no score is shown, and under 80% the score is marked preliminary.",
+      ],
+      bandsTitle: "The three bands",
+      bands: ["Below 40%: needs major fixes", "40% to under 70%: improvable base", "70% and above: adequate base"],
+      whyTitle: "Why these five questions",
+      why: "These are the stages where an enquiry can be lost between arriving and becoming a viewing: a slow reply, a reply that asks nothing, no record, no follow-up, and no budget or area captured. The suggested actions are chosen only from these five answers.",
+      limitsTitle: "What it does not show",
+      limits: [
+        "The score rests on your own answers, not on a measurement of your CRM or real messages.",
+        "It does not estimate lost sales or revenue and does not promise any outcome.",
+        "It is a simple starting point for spotting weak points in how enquiries are handled, not a full audit.",
+      ],
+      faqTitle: "Common questions",
+      faq: [
+        { q: "Is it free?", a: "Yes. The checkup and the instant result are free and need no sign-up." },
+        { q: "Are my answers stored?", a: "No. Everything is calculated in your browser. Your name, email and answers are sent to us only if you choose to submit the report form." },
+        { q: "How long does it take?", a: "Five multiple-choice questions, usually a few minutes." },
+        { q: "What if I do not know an answer?", a: "Choose \"I don't know\". That question is left out and the score is based on the rest." },
+      ],
+    },
     gate: {
       title: "Email the full report",
       intro:

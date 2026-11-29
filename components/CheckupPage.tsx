@@ -34,6 +34,43 @@ export default function CheckupPage({ lang }: { lang: Lang }) {
         <div className="mt-10">
           <CheckupWidget t={t} />
         </div>
+
+        <section className="mt-16 space-y-8" aria-labelledby="explain-h">
+          <h2 id="explain-h" className="text-2xl font-semibold tracking-tight">{t.explain.title}</h2>
+          <div>
+            <h3 className="text-lg font-medium">{t.explain.scoreTitle}</h3>
+            <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed text-white/70">
+              {t.explain.score.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-lg font-medium">{t.explain.bandsTitle}</h3>
+            <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed text-white/70">
+              {t.explain.bands.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-lg font-medium">{t.explain.whyTitle}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-white/70">{t.explain.why}</p>
+          </div>
+          <div>
+            <h3 className="text-lg font-medium">{t.explain.limitsTitle}</h3>
+            <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed text-white/70">
+              {t.explain.limits.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-lg font-medium">{t.explain.faqTitle}</h3>
+            <dl className="mt-3 space-y-4 text-sm leading-relaxed">
+              {t.explain.faq.map((f) => (
+                <div key={f.q}>
+                  <dt className="font-medium text-white/85">{f.q}</dt>
+                  <dd className="mt-1 text-white/70">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
       </main>
       <Footer t={d} />
     </>

@@ -10,6 +10,10 @@ export type HoodDict = {
   caseHref: string;
   demoLabel: string;
   demoHref: string;
+  assistantLabel: string;
+  assistantHref: string;
+  checkupLabel: string;
+  checkupHref: string;
   points: { title: string; body: string }[];
 };
 
@@ -31,6 +35,10 @@ export const hoodDicts: Record<Lang, HoodDict> = {
     caseHref: "/cases/real-estate-lead-agent",
     demoLabel: "Or try the agent yourself in the live demo",
     demoHref: "/agent-demo",
+    assistantLabel: "Ask the Tekbin assistant about pricing, process and security",
+    assistantHref: "/assistant",
+    checkupLabel: "Real estate agent? Take the free lead-handling checkup",
+    checkupHref: "/lead-checkup",
     points: [
       { title: "Validate before you write", body: "Model output is treated as untrusted input. It is checked against a schema and business rules before any system of record is touched." },
       { title: "A person for the risky parts", body: "Refunds, deletions and anything irreversible wait for human approval until you decide otherwise." },
@@ -54,6 +62,10 @@ export const hoodDicts: Record<Lang, HoodDict> = {
     caseHref: "/fa/cases/real-estate-lead-agent",
     demoLabel: "یا خودتان در دموی زنده ایجنت را امتحان کنید",
     demoHref: "/fa/agent-demo",
+    assistantLabel: "درباره‌ی قیمت، روند کار و امنیت از دستیار Tekbin بپرسید",
+    assistantHref: "/fa/assistant",
+    checkupLabel: "مشاور املاک هستید؟ چکاپ رایگان پاسخ‌گویی و پیگیری را بزنید",
+    checkupHref: "/fa/lead-checkup",
     points: [
       { title: "اول اعتبارسنجی، بعد نوشتن", body: "خروجی مدل ورودی نامطمئن حساب می‌شود. قبل از دست‌زدن به هر سیستم اصلی، با طرح و قوانین کسب‌وکار چک می‌شود." },
       { title: "برای بخش‌های پرریسک، یک آدم", body: "بازپرداخت، حذف و هر کار برگشت‌ناپذیر تا وقتی خودتان تصمیم دیگری نگیرید منتظر تأیید انسان می‌ماند." },
