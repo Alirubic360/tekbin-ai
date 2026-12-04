@@ -10,6 +10,7 @@
     "test:checkup": "node --experimental-strip-types scripts/checkup-parity.mjs",
     "test:agent": "node --experimental-strip-types scripts/agent-demo-test.mjs",
     "test:assistant": "node --experimental-strip-types scripts/assistant-test.mjs",
+    "test:blueprint": "node --experimental-strip-types scripts/blueprint-test.mjs",
     "test:extract": "node --experimental-strip-types scripts/agent-extract-test.mjs"
   },
   "dependencies": {
