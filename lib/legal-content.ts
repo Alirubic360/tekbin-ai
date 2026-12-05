@@ -1,7 +1,7 @@
 import type { Clause } from "@/components/LegalClauses";
 
-export const LEGAL_UPDATED_EN = "November 26, 2026";
-export const LEGAL_UPDATED_FA = "۵ آذر ۱۴۰۵ (۲۶ نوامبر ۲۰۲۶)";
+export const LEGAL_UPDATED_EN = "December 5, 2026";
+export const LEGAL_UPDATED_FA = "۱۴ آذر ۱۴۰۵ (۵ دسامبر ۲۰۲۶)";
 
 /* ------------------------------------------------------------------ */
 /* TERMS OF SERVICE — English                                          */
@@ -196,7 +196,7 @@ export const privacyEn: { intro: string; clauses: Clause[] } = {
     {
       title: "Who we share it with",
       body: [
-        "We share personal data only with service providers that help us operate, under their own terms and appropriate safeguards, and only as needed: hosting, DNS, email routing, security and web analytics (Cloudflare), email (Google Gmail), form delivery (Web3Forms), scheduling tools if we enable them, and the automation, AI-model and API providers a client’s project uses, as listed in the project agreement.",
+        "We share personal data only with service providers that help us operate, under their own terms and appropriate safeguards, and only as needed: hosting, DNS, email routing, security and web analytics (Cloudflare), email (Google Gmail), form delivery (Web3Forms), free-pilot applications and pilot lead messages (n8n Cloud, and the AI-model provider if one is enabled), scheduling tools if we enable them, and the automation, AI-model and API providers a client’s project uses, as listed in the project agreement.",
         "We may also disclose data to professional advisers, to comply with law or a valid legal request, to protect rights and safety, or in a business transfer, where the recipient is bound to protect it.",
       ],
     },
@@ -436,7 +436,7 @@ export const privacyFa: { intro: string; clauses: Clause[] } = {
     {
       title: "با چه کسانی به اشتراک می‌گذاریم",
       body: [
-        "داده‌ی شخصی را فقط با ارائه‌دهندگانی که در اجرای کار به ما کمک می‌کنند، تحت شرایط خودشان و با تضمین‌های مناسب و فقط در حد نیاز به اشتراک می‌گذاریم: هاستینگ، DNS، مسیریابی ایمیل، امنیت و آمار وب (Cloudflare)، ایمیل (Google Gmail)، تحویل فرم (Web3Forms)، ابزار زمان‌بندی در صورت فعال‌سازی، و ارائه‌دهندگان اتوماسیون، مدل هوش مصنوعی و API که پروژه‌ی یک مشتری استفاده می‌کند، آن‌گونه که در توافق پروژه آمده.",
+        "داده‌ی شخصی را فقط با ارائه‌دهندگانی که در اجرای کار به ما کمک می‌کنند، تحت شرایط خودشان و با تضمین‌های مناسب و فقط در حد نیاز به اشتراک می‌گذاریم: هاستینگ، DNS، مسیریابی ایمیل، امنیت و آمار وب (Cloudflare)، ایمیل (Google Gmail)، تحویل فرم (Web3Forms)، درخواست‌ها و پیام‌های پایلوت رایگان (n8n Cloud و در صورت فعال بودن ارائه‌دهنده‌ی مدل هوش مصنوعی)، ابزار زمان‌بندی در صورت فعال‌سازی، و ارائه‌دهندگان اتوماسیون، مدل هوش مصنوعی و API که پروژه‌ی یک مشتری استفاده می‌کند، آن‌گونه که در توافق پروژه آمده.",
         "همچنین ممکن است داده را با مشاوران حرفه‌ای، برای رعایت قانون یا درخواست قانونی معتبر، برای حفاظت از حقوق و ایمنی، یا در انتقال کسب‌وکار، به گیرنده‌ای که ملزم به حفاظت از آن است، افشا کنیم.",
       ],
     },
