@@ -54,6 +54,10 @@ export default function AssistantPage({ lang }: { lang: Lang }) {
         <nav aria-label={t.links.agent} className="mt-10 space-y-2 text-sm">
           <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/agent-demo`}>{t.links.agent}</a></p>
           <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/cases/real-estate-lead-agent`}>{t.links.case}</a></p>
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/lead-checkup`}>{lang === "fa" ? "چکاپ رایگان پاسخ‌گویی و پیگیری مشتری" : "Free lead-handling checkup"}</a></p>
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/ai-agent-development`}>{lang === "fa" ? "خدمات ساخت ایجنت هوش مصنوعی" : "AI agent development services"}</a></p>
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/ai-automation-for-real-estate`}>{lang === "fa" ? "اتوماسیون هوش مصنوعی برای آژانس‌های املاک" : "AI automation for real estate agencies"}</a></p>
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/n8n-automation-services`}>{lang === "fa" ? "خدمات اتوماسیون n8n" : "n8n automation services"}</a></p>
           <p><a className="text-[#4da3ff] underline underline-offset-2" href={ctaHref(lang)}>{t.links.brief}</a></p>
         </nav>
       </main>

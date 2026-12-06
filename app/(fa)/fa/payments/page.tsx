@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <LegalPage t={fa} switchHref="/payments" crumb={{ name: payFa.h1, path: "/fa/payments" }} title={payFa.h1} updated={CASE_UPDATED_FA}>
+    <LegalPage t={fa} switchHref="/payments" crumb={{ name: payFa.h1, path: "/fa/payments" }} related={[{label: "اتوماسیون هوش مصنوعی برای آژانس‌های املاک", href: "/fa/ai-automation-for-real-estate"}, {label: "خدمات ساخت ایجنت هوش مصنوعی", href: "/fa/ai-agent-development"}, {label: "خدمات اتوماسیون n8n", href: "/fa/n8n-automation-services"}]} title={payFa.h1} updated={CASE_UPDATED_FA}>
       <LegalIntro text={payFa.intro} />
       <LegalClauses clauses={payFa.clauses} numbered={false} fa />
     </LegalPage>
