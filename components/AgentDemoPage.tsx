@@ -64,6 +64,9 @@ export default function AgentDemoPage({ lang }: { lang: Lang }) {
           </p>
           <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/lead-checkup`}>{t.links.checkup}</a></p>
           <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/assistant`}>{lang === "fa" ? "از دستیار Tekbin بپرسید" : "Ask the Tekbin assistant"}</a></p>
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/ai-agent-development`}>{lang === "fa" ? "خدمات ساخت ایجنت هوش مصنوعی" : "AI agent development services"}</a></p>
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/ai-automation-for-real-estate`}>{lang === "fa" ? "اتوماسیون هوش مصنوعی برای آژانس‌های املاک" : "AI automation for real estate agencies"}</a></p>
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/n8n-automation-services`}>{lang === "fa" ? "خدمات اتوماسیون n8n" : "n8n automation services"}</a></p>
           <p><a className="text-[#4da3ff] underline underline-offset-2" href={ctaHref(lang)}>{t.links.brief}</a></p>
         </nav>
       </main>

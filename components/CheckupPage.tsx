@@ -5,13 +5,14 @@ import { webAppSchema } from "@/lib/schema";
 import CheckupWidget from "@/components/CheckupWidget";
 import { checkupDicts } from "@/lib/checkup-content";
 import { en, fa, type Dict } from "@/lib/content";
-import { site, type Lang } from "@/lib/site";
+import { ctaHref, site, type Lang } from "@/lib/site";
 
 export default function CheckupPage({ lang }: { lang: Lang }) {
   const t = checkupDicts[lang];
   const d: Dict = lang === "fa" ? fa : en;
   const path = lang === "fa" ? "/fa/lead-checkup" : "/lead-checkup";
   const other = lang === "fa" ? "/lead-checkup" : "/fa/lead-checkup";
+  const pre = lang === "fa" ? "/fa" : "";
   return (
     <>
       <JsonLd
@@ -71,6 +72,13 @@ export default function CheckupPage({ lang }: { lang: Lang }) {
             </dl>
           </div>
         </section>
+        <nav aria-label={lang === "fa" ? "ادامه مسیر" : "Next steps"} className="mt-12 space-y-2 border-t border-white/10 pt-6 text-sm">
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/ai-automation-for-real-estate`}>{lang === "fa" ? "اتوماسیون هوش مصنوعی برای آژانس‌های املاک" : "AI automation for real estate agencies"}</a></p>
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/cases/real-estate-lead-agent`}>{lang === "fa" ? "نمونه کار: ایجنت غربال سرنخ املاک" : "Case study: real estate lead agent"}</a></p>
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/agent-demo`}>{lang === "fa" ? "دموی زنده: ایجنت غربال سرنخ را امتحان کنید" : "Live demo: try the lead-qualifying agent"}</a></p>
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={`${pre}/ai-agent-development`}>{lang === "fa" ? "خدمات ساخت ایجنت هوش مصنوعی" : "AI agent development services"}</a></p>
+          <p><a className="text-[#4da3ff] underline underline-offset-2" href={ctaHref(lang)}>{lang === "fa" ? "شرح پروژه را بفرستید" : "Send a project brief"}</a></p>
+        </nav>
       </main>
       <Footer t={d} />
     </>
