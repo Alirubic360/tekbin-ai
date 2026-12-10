@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import { detectByRules, parseModel, plan } from "../lib/blueprint.ts";
+import { handleBlueprint } from "../functions/api/blueprint.ts";
+
+const d = detectByRules("سرنخ‌ها از واتس‌اپ می‌آیند و باید جواب بدهیم");
+assert.equal(d.process, "lead"); assert.deepEqual(d.channels, ["whatsapp"]); assert.ok(d.risks.includes("message"));
+const m = parseModel('{"items":[{"kind":"channel","id":"email","quote":"by email"},{"kind":"risk","id":"money","quote":"not there"},{"kind":"process","id":"toString","quote":"by email"}]}', "Orders come by email");
+assert.deepEqual(m, { channels: ["email"], risks: [] });
+assert.equal(parseModel("garbage", "x"), null);
+const base = { process: "lead", channels: ["form"], risks: [], perMonth: 100, minutes: 6 };
+assert.equal(plan(base, "en").plan, "starter"); assert.equal(plan(base, "en").hours, 10);
+assert.equal(plan({ ...base, risks: ["money"] }, "fa").plan, "pro");
+assert.equal(plan({ ...base, perMonth: 0 }, "en").hours, null);
+const req = (body, origin = "https://tekbin.ir") => new Request("https://tekbin.ir/api/blueprint", { method: "POST", headers: { origin, "content-type": "application/json" }, body });
+assert.equal((await handleBlueprint(req('{"text":"hi"}', "https://evil.example"), {})).status, 403);
+assert.equal((await (await handleBlueprint(req('{"text":"hi"}'), {})).json()).mode, "rules");
+assert.equal((await handleBlueprint(req("{}"), {})).status, 400);
+const env = { LLM_API_KEY: "k", LLM_MODEL: "m", LLM_BASE_URL: "https://x.example/v1" };
+const fake = async () => new Response(JSON.stringify({ choices: [{ message: { content: '{"items":[{"kind":"channel","id":"email","quote":"email"}]}' } }] }));
+assert.equal((await (await handleBlueprint(req('{"text":"via email"}'), env, { fetch: fake })).json()).mode, "llm");
+console.log("blueprint tests passed");
